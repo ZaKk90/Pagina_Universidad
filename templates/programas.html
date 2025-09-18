@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block titulo %}Programas Profesionales - Universitaria de Colombia{% endblock %}
+
+{% block contenido %}
+<h2>Programas Profesionales</h2>
+
+<!-- Lista de programas -->
+<ul>
+    {% for clave, datos in programas.items() %}
+        <li>
+            <a href="{{ url_for('programa_detalle', nombre_programa=clave) }}">
+                {{ datos.titulo }}
+            </a>
+        </li>
+    {% endfor %}
+</ul>
+
+<hr>
+
+<!-- Formulario para agregar información de carreras -->
+<h3>Registrar nueva carrera</h3>
+<form action="#" method="post" class="program-form">
+    <label for="codigo">Código de Carrera:</label><br>
+    <input type="text" id="codigo" name="codigo" required><br><br>
+
+    <label for="descripcion">Descripción de la Carrera:</label><br>
+    <input type="text" id="descripcion" name="descripcion" required><br><br>
+
+    <button type="submit">Registrar</button>
+</form>
+{% endblock %}
+

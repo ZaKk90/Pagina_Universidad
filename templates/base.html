@@ -1,0 +1,46 @@
+<!-- templates/base.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block titulo %}Universitaria de Colombia{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <style>
+        .logo {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <img src="https://universitariadecolombia.edu.co/wp-content/uploads/2025/04/Logo_universitaria_white_3-1.png" alt="Logo Universidad" class="logo">
+            <h1>Universitaria de Colombia</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/">Inicio</a></li>
+                <li><a href="/mision">Misión</a></li>
+                <li><a href="/vision">Visión</a></li>
+                <li><a href="/programas">Programas</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section>
+        {% block contenido %}
+        <!-- Aquí va el contenido específico de cada página -->
+        {% endblock %}
+        <br>
+        <p>Puedes visitarnos en nuestra pagina oficial <a href="https://universitariadecolombia.edu.co/" target="_blank">www.universitariadecolombia.edu.co</a></p>
+    </section>
+   
+
+    <footer>
+        <p>&copy; 2025 Universitaria de Colombia</p>
+    </footer>
+</body>
+</html>
